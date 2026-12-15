@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>KJS CHRONO MOBILE v1.5 — AKR CONTROL</title>
+<title>KJS CHRONO MOBILE v1.5 — TEST</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f7ff;background:#0d1422;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}main{max-width:540px;margin:auto;padding:18px 0 35px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:20px;margin:0}.tag{font-size:11px;padding:7px 9px;border-radius:20px;background:#26354c;color:#d7e4f9}.panel{background:#172338;border:1px solid #31415b;border-radius:18px;padding:17px;margin-top:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:12px;color:#b6c5d9;display:block;margin-bottom:7px}select,input{width:100%;border:1px solid #425571;background:#0f1b2d;color:white;padding:14px 12px;border-radius:12px;font-size:20px}input{font-size:26px;font-weight:700;text-align:center}.clock{text-align:center;padding:22px 0 14px}.clock small{color:#b6c5d9}.clock strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(35px,9vw,52px);letter-spacing:1px;margin-top:8px}.clock p{font-size:12px;color:#a9c6de;margin:6px 0 0}.capture{width:100%;border:0;border-radius:18px;padding:27px 12px;font-size:27px;font-weight:900;background:#18a558;color:white;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.capture.meta{background:#e36c20}.capture:active{transform:scale(.985)}.status{min-height:26px;margin:13px 0 0;text-align:center;color:#b7f6d0;font-size:14px}.history-head{display:flex;align-items:center;justify-content:space-between}h2{font-size:17px;margin:0}button.small{background:#293a55;color:#fff;border:1px solid #49607f;padding:9px 12px;border-radius:9px}.entry{padding:12px 0;border-top:1px solid #31415b;display:flex;justify-content:space-between;gap:8px;align-items:center}.entry:first-child{border-top:0}.entry strong{font-size:17px}.entry span{color:#b7c9df;font-size:12px}.muted{color:#9eb1ca;font-size:13px;line-height:1.5}.warning{color:#ffcf8d;font-size:12px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.edit{margin-top:10px;padding:12px;background:#0f1b2d;border-radius:12px}.edit input{font-size:20px}.edit button{margin-top:9px}.entry{align-items:flex-start}.entry .small{margin-top:8px}.save{background:#116b45!important}.hint{font-size:12px;color:#b6c5d9;margin:7px 0 0}
 .queueinfo{font-size:14px;color:#e7f0ff;line-height:1.6}.queueinfo strong{color:#ffcf8d}.delivery{display:block;color:#ffcf8d;margin-top:5px;font-size:12px}.osline{font-size:14px;margin-top:10px;color:#d6e4fa}.osline strong{font-size:18px;color:#86efac}.osline.warn strong{color:#ffcf8d}.emergency{margin-top:12px;border-top:1px solid #425571;padding-top:12px}.emergency summary{cursor:pointer;color:#ffcf8d;font-weight:700}.emergency button{margin-top:8px}.modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modal[hidden]{display:none}.dialog{max-width:450px;width:100%;background:#172338;border:2px solid #fbbf24;border-radius:18px;padding:22px;text-align:center}.dialog h2{color:#fbbf24;font-size:25px}.dialog button{width:100%;padding:17px;background:#116b45;color:white;border:0;border-radius:12px;font-weight:800;font-size:18px}.dialog button.secondary{background:#293a55;margin-top:10px}.capture:disabled{opacity:.45;cursor:not-allowed}</style>
 </head>
 <body><main>
-<div class="head"><h1>🏁 KJS CHRONO MOBILE</h1><span class="tag">v1.5 · AKR CONTROL</span></div>
+<div class="head"><h1>🏁 KJS CHRONO MOBILE</h1><span class="tag">v1.5 · TEST</span></div>
 <section class="panel"><div class="grid"><div><label>ODCINEK — CKR</label><div id="activeOs" style="font-size:29px;font-weight:900;padding:8px 0">—</div></div><div><label for="mode">STANOWISKO</label><select id="mode"><option>START</option><option>META</option></select></div></div>
 <div id="osState" class="osline warn" role="status">Oczekiwanie na konfigurację CKR…</div><details class="emergency" id="emergency"><summary>AWARYJNA ZMIANA OS (polecenie CKR)</summary><p class="warning">Używaj tylko na polecenie CKR przez radio. Tryb ręczny nie zostanie nadpisany automatycznie.</p><label for="manualOs">ODCINEK</label><select id="manualOs"><option>OS1</option><option>OS2</option><option>OS3</option><option>OS4</option><option>OS5</option><option>OS6</option></select><button type="button" class="small" id="manualApply">USTAW OS RĘCZNIE</button><button type="button" class="small" id="autoReturn">WRÓĆ DO OS Z CKR</button></details><div class="clock"><small>AKTUALNY CZAS TELEFONU</small><strong id="clock">--:--:--,--</strong><p>Wyświetlanie do 0,01 s · zegar urządzenia</p></div>
 <label for="crew">NUMER ZAŁOGI</label><input id="crew" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="np. 27" autocomplete="off"><p class="hint">Możesz odbić czas bez numeru i uzupełnić go później w historii.</p></section>
@@ -22,12 +22,13 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var storageKey='kjs_mobile_demo_v1'; // Zachowujemy dane z wersji 1.2.3
-var settingsKey='kjs_mobile_station_settings_v1';
-var GOOGLE_SHEETS_URL='https://script.google.com/macros/s/AKfycbxwbRPdy_GlFdqOyzvFcEx1z5d4w3pmyqbTAsYglZlOV01290lMHCX8lKjwMIYYzPh8Lw/exec';
+var storageKey='kjs_mobile_test_records_v15'; // Zachowujemy dane z wersji 1.2.3
+var settingsKey='kjs_mobile_test_settings_v15';
+var GOOGLE_SHEETS_URL='https://script.google.com/macros/s/AKfycbyWHvzMbiJBLnivYuGt1J5W-Nln2RRUcJ_ZtZlRMrMzYxDWKvfBM8BiYHrhAUEChuu3/exec';
 var sending=false;
+ var testKey=null;
 var OS_ENDPOINT='https://script.google.com/macros/s/AKfycbwp1H2pmreks-fQzKmxXA3zChlOaBCyIwdqfN3WuNpxjta2f93CBk1UilgCTegTjFDo/exec';
-var osSettingsKey='akr_chrono_mobile_os_v15';
+var osSettingsKey='akr_chrono_mobile_test_os_v15';
 var osState={active:null,server:null,manual:false,lastSuccess:0,pending:null};
 var osPollBusy=false,osPollTimer=null,osScript=null,osTimeout=null;
 function validOS(x){return /^OS[1-6]$/.test(x||'')}
@@ -194,7 +195,7 @@ async function sendPending(){
   var pending=records.filter(function(r){return r.delivery==='pending'||r.delivery==='sending'});
   for(var i=0;i<pending.length;i++){
    var r=pending[i], version=r.wersja||1;
-   var payload={id:String(r.id),nr_startowy:r.crew||'',rodzaj_pomiaru:r.mode,odcinek:r.os,timestamp:r.time,data_iso:r.iso,wersja:version};
+   var payload={test_key:testKey,id:String(r.id),nr_startowy:r.crew||'',rodzaj_pomiaru:r.mode,odcinek:r.os,timestamp:r.time,data_iso:r.iso,wersja:version};
    r.delivery='sending';persist();render();
    try{
     await fetch(GOOGLE_SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
